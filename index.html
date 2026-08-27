@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#f5f5f7"
+    >
+
+    <meta
+        name="description"
+        content="CVBoost AI — améliorez vos CV et lettres de motivation."
+    >
+
+    <title>CVBoost AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-box">CV</span>
+            <span>Boost <b>AI</b></span>
+        </a>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#outil">Améliorer</a>
+            <a href="#apropos">À propos</a>
+        </nav>
+
+        <button
+            class="menu-button"
+            aria-label="Ouvrir le menu"
+            onclick="toggleMenu()"
+        >
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MENU MOBILE -->
+    <div id="mobileMenu" class="mobile-menu">
+
+        <a href="#accueil" onclick="closeMenu()">
+            Accueil
+        </a>
+
+        <a href="#outil" onclick="closeMenu()">
+            Améliorer
+        </a>
+
+        <a href="#apropos" onclick="closeMenu()">
+            À propos
+        </a>
+
+    </div>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section id="accueil" class="hero">
+
+            <div class="badge">
+                ✨ Simple • Rapide • Gratuit
+            </div>
+
+            <h1>
+                Faites meilleure
+                <span>impression.</span>
+            </h1>
+
+            <p>
+                Améliorez votre CV et vos lettres de motivation
+                grâce à une expérience simple et professionnelle.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-button"
+                    onclick="openTool('cv')"
+                >
+                    ✨ Améliorer mon CV
+                </button>
+
+                <button
+                    class="secondary-button"
+                    onclick="openTool('lettre')"
+                >
+                    Améliorer une lettre →
+                </button>
+
+            </div>
+
+            <div class="hero-note">
+                Aucune inscription nécessaire
+            </div>
+
+        </section>
+
+
+        <!-- OUTIL -->
+        <section id="outil" class="tool-section">
+
+            <div class="section-header">
+
+                <span class="eyebrow">
+                    CVBOOST AI
+                </span>
+
+                <h2>
+                    Votre texte.
+                    <span>En mieux.</span>
+                </h2>
+
+                <p>
+                    Choisissez un type de document et collez
+                    votre texte pour commencer.
+                </p>
+
+            </div>
+
+
+            <!-- TYPE DE DOCUMENT -->
+            <div class="document-selector">
+
+                <button
+                    class="document-card active"
+                    data-type="cv"
+                    onclick="selectDocument('cv')"
+                >
+
+                    <span class="document-icon">
+                        📄
+                    </span>
+
+                    <span>
+                        <strong>CV</strong>
+                        <small>
+                            Optimiser mon CV
+                        </small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="document-card"
+                    data-type="lettre"
+                    onclick="selectDocument('lettre')"
+                >
+
+                    <span class="document-icon">
+                        ✉️
+                    </span>
+
+                    <span>
+                        <strong>Lettre</strong>
+                        <small>
+                            Lettre de motivation
+                        </small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="document-card"
+                    data-type="texte"
+                    onclick="selectDocument('texte')"
+                >
+
+                    <span class="document-icon">
+                        📝
+                    </span>
+
+                    <span>
+                        <strong>Texte</strong>
+                        <small>
+                            Texte professionnel
+                        </small>
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- ÉDITEUR -->
+            <div class="editor-card">
+
+                <div class="editor-top">
+
+                    <div>
+                        <strong>
+                            Votre texte
+                        </strong>
+
+                        <span>
+                            Collez votre contenu ci-dessous
+                        </span>
+                    </div>
+
+                    <span
+                        id="characterCount"
+                        class="character-count"
+                    >
+                        0 caractères
+                    </span>
+
+                </div>
+
+
+                <textarea
+                    id="userText"
+                    maxlength="10000"
+                    placeholder="Collez votre CV, votre lettre de motivation ou votre texte professionnel ici..."
+                    oninput="updateCharacterCount()"
+                ></textarea>
+
+
+                <!-- STYLE -->
+                <div class="improvement-area">
+
+                    <div class="improvement-title">
+                        <strong>
+                            Niveau d'amélioration
+                        </strong>
+
+                        <span>
+                            Choisissez le résultat souhaité
+                        </span>
+                    </div>
+
+
+                    <div class="improvement-options">
+
+                        <button
+                            class="improvement-option active"
+                            data-mode="correction"
+                            onclick="selectMode('correction')"
+                        >
+                            <span>✓</span>
+                            Correction
+                        </button>
+
+                        <button
+                            class="improvement-option"
+                            data-mode="professionnel"
+                            onclick="selectMode('professionnel')"
+                        >
+                            <span>✦</span>
+                            Professionnel
+                        </button>
+
+                        <button
+                            class="improvement-option"
+                            data-mode="impactant"
+                            onclick="selectMode('impactant')"
+                        >
+                            <span>⚡</span>
+                            Impactant
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTION -->
+                <button
+                    id="improveButton"
+                    class="improve-button"
+                    onclick="improveText()"
+                >
+
+                    <span>
+                        ✨
+                    </span>
+
+                    Améliorer mon texte
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+                <p class="privacy-note">
+                    🔒 Votre texte reste dans votre navigateur
+                    pendant cette version de démonstration.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RÉSULTAT -->
+        <section
+            id="result"
+            class="result-section hidden"
+        >
+
+            <div class="section-header">
+
+                <span class="eyebrow">
+                    RÉSULTAT
+                </span>
+
+                <h2>
+                    Votre texte est
+                    <span>prêt.</span>
+                </h2>
+
+                <p>
+                    Voici la version améliorée de votre texte.
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="result-top">
+
+                    <strong>
+                        Texte amélioré
+                    </strong>
+
+                    <button
+                        class="copy-button"
+                        onclick="copyResult()"
+                    >
+                        📋 Copier
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="resultText"
+                    class="result-text"
+                ></div>
+
+
+                <div class="result-actions">
+
+                    <button
+                        class="secondary-button"
+                        onclick="newImprovement()"
+                    >
+                        ↩ Recommencer
+                    </button>
+
+                    <button
+                        class="primary-button"
+                        onclick="copyResult()"
+                    >
+                        📋 Copier le résultat
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- À PROPOS -->
+        <section
+            id="apropos"
+            class="about-section"
+        >
+
+            <div class="about-card">
+
+                <span class="eyebrow">
+                    À PROPOS
+                </span>
+
+                <h2>
+                    Simplement fait pour
+                    <span>vous aider.</span>
+                </h2>
+
+                <p>
+                    CVBoost AI est un outil conçu pour rendre
+                    vos textes professionnels plus clairs,
+                    structurés et convaincants.
+                </p>
+
+                <div class="about-grid">
+
+                    <div>
+                        <strong>⚡ Rapide</strong>
+                        <span>
+                            Une interface pensée pour aller
+                            directement à l'essentiel.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>✨ Simple</strong>
+                        <span>
+                            Pas de fonctionnalités inutiles.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>🔒 Privé</strong>
+                        <span>
+                            Votre texte n'est pas enregistré
+                            dans cette version.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            <span class="logo-box">CV</span>
+            <span>Boost <b>AI</b></span>
+        </div>
+
+        <p>
+            © 2026 CVBoost AI — Tous droits réservés.
+        </p>
+
+    </footer>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
